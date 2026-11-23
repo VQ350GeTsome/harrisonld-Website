@@ -8,44 +8,283 @@
     <script src="ansur.js" defer></script>
 </head>
 
-<h1>ANSUR Data ...</h1>
+<h1>ANSUR Data...</h1>
 
 <hr class="hf-ln">           
 
+<h3>Settings...</h3>
+
 <label for="men">Men?&nbsp;</label>
 <input type="checkbox" id="men" checked>
+
+<br><br>
 
 <label for="women">Women?&nbsp;</label>
 <input type="checkbox" id="women" checked>
 
 <br><br>
 
-<lablel for="x-input">X Input&nbsp;</lablel>
+<label for="x-input">X Input&nbsp;</label>
 <select id="x-input">
+    <option value="AB-EXT-DEPTH-SIT">Abdominal Extension Depth Sitting</option>
+    <option value="ACROMION_HT">Acromion Height</option>
+    <option value="ACR_HT-SIT">Acromion Height Sitting</option>
+    <option value="ACR-RADL_LNTH">Acromion-Radiale Length</option>
+    <option value="ANKLE_CIRC">Ankle Circum</option>
+    <option value="AXILLA_HT">Axilla Height</option>
+    <option value="ARM_CIRC-AXILLARY">Arm Circumference Axillary</option>
+    <option value="FOOT_CIRC">Foot Circumference</option>
+    <option value="INSTEP_LNTH">Instep Length</option>
+    <option value="BIACROMIAL_BRTH">Biacromial Breadth</option>
+    <option value="ARMCIRCBCPS_FLEX">Arm Circumference Flexed</option>
+    <option value="BIDELTOID_BRTH">Bideltoid Breadth</option>
+    <option value="BIMALLEOLAR_BRTH">Bimalleolar Breadth</option>
+    <option value="BISPINOUS_BRTH">Bispinous Breadth</option>
+    <option value="BITR_MENTON_ARC">Bitragion Menton Arc</option>
+    <option value="BITR-CORONAL_ARC">Bitragion Coronal Arc</option>
+    <option value="BITR-CRINION_ARC">Bitragion Crinion Arc</option>
+    <option value="BITR-MINIMUM_FRNTAL_ARC">Bitragion Minimum Frontal Arc</option>
+    <option value="BITR_SUBMANDIBULAR_ARC">Bitragion Submandibular Arc</option>
+    <option value="BITR_SUBNASALE_ARC">Bitragion Subnasale Arc</option>
+    <option value="BIZYGOMATIC_BRTH">Bizygomatic Breadth</option>
+    <option value="BUSTPOINT_TO_BUSTPOINT_BRTH">Bustpoint to Bustpoint Breadth</option>
+    <option value="BUTTOCK_CIRC" selected>Butt Circum</option>
+    <option value="BUTT_DEPTH">Butt Depth</option>
+    <option value="BUTT_HT">Butt Height</option>
+    <option value="BUTT_KNEE_LNTH">Butt to Knee Length</option>
+    <option value="BUTT_POPLITEAL_LNTH">Buttock-Popliteal Length</option>
+    <option value="CALF_CIRC">Calf Circum</option>
+    <option value="CALF_HT">Calf Height</option>
+    <option value="CERVIC_HT">Cervicale Height</option>
+    <option value="CERVIC_HT_SITTING">Cervicale Height Sitting</option>
+    <option value="CHEST_BRTH">Chest Breadth</option>
+    <option value="CHEST_CIRC">Chest Circum</option>
+    <option value="CHEST_CIRC_AT_SCYE">Chest Circumference at Scye</option>
+    <option value="CHEST_CIRC-BELOW_BUST_">Chest Circumference Below Bust</option>
+    <option value="CHEST_DEPTH">Chest Depth</option>
+    <option value="CHEST_HT">Chest Height</option>
+    <option value="CROTCH_HT">Crotch Height</option>
+    <option value="CROTCH_UMBILICUS">Crotch to Umbilicus Length</option>
+    <option value="CROTCH_NAT_WAIST">Crotch to Natural Waist Length</option>
+    <option value="CRTCH_PST_NATURAL">Crotch Post Natural Waist</option>
+    <option value="CRTCH_PST_OMPHALION">Crotch Post Omphalion</option>
+    <option value="EAR_BRTH">Ear Breadth</option>
+    <option value="EAR_LNTH">Ear Length</option>
+    <option value="EAR_LNTH-ABOVE_TRAGION">Ear Length Above Tragion</option>
+    <option value="EAR_PROTRUSION">Ear Protrusion</option>
+    <option value="ELBOW_CIRC-EXTENDED">Elbow Circumference Extended</option>
+    <option value="ELBOW_REST_HT">Elbow Rest Height</option>
+    <option value="EYE_HT-SITTING">Eye Height Sitting</option>
+    <option value="FOOT_BRTH">Foot Breadth</option>
+    <option value="FOOT_LNTH">Foot Length</option>
+    <option value="FOREARM_CIRC-FLEXED">Forearm Circumference Flexed</option>
+    <option value="FOREARM_TO_FOREARM_BRTH">Forearm to Forearm Breadth</option>
+    <option value="FOREARM-HAND_LENTH">Forearm-Hand Length</option>
+    <option value="FUNCTIONAL_LEG_LNTH">Functional Leg Length</option>
+    <option value="GLUTEAL_FURROW_HT">Gluteal Furrow Height</option>
+    <option value="HAND_BRTH_AT_METACARPALE">Hand Breadth at Metacarpale</option>
+    <option value="HAND_CIRC_AT_METACARPALE">Hand Circumference at Metacarpale</option>
+    <option value="HAND_LNTH">Hand Length</option>
+    <option value="HEAD_BRTH">Head Breadth</option>
+    <option value="HEAD_CIRC">Head Circumference</option>
+    <option value="HEAD_LNTH">Head Length</option>
+    <option value="HEEL_ANKLE_CIRC">Heel-Ankle Circumference</option>
+    <option value="HEEL_BRTH">Heel Breadth</option>
+    <option value="HIP_BRTH">Hip Breadth</option>
+    <option value="HIP_BRTH_SITTING">Hip Breadth Sitting</option>
+    <option value="ILIOCRISTALE_HT">Iliocristale Height</option>
+    <option value="INTERPUPILLARY_DIST">Interpupillary Distance</option>
+    <option value="INTRSCY_DIST">Interscye Distance</option>
+    <option value="INTRSCY_MID_DIST">Interscye Mid Distance</option>
+    <option value="KNEE_CIRC">Knee Circumference</option>
+    <option value="PATELLA-MID_HT">Patella Mid Height</option>
+    <option value="KNEE_HT_-_SITTING">Knee Height Sitting</option>
+    <option value="LATERAL_FEMORAL_EPICONDYLE_HT">Lateral Femoral Epicondyle Height</option>
+    <option value="LATERAL-MALLEOUS_HT">Lateral Malleolus Height</option>
+    <option value="THIGH_CIRC-DISTAL">Thigh Circumference Distal</option>
+    <option value="OVRHD_EXT_REACH">Overhead Extended Reach</option>
+    <option value="OVRHD_SIT_REACH">Overhead Sitting Reach</option>
+    <option value="POPLITEAL_HT-SITTING">Popliteal Height Sitting</option>
+    <option value="RADIALE-STYLION_LNTH">Radiale-Stylion Length</option>
+    <option value="SCYE_CIRC_OVER_ACROMION">Scye Circumference Over Acromion</option>
+    <option value="SCYE_DEPTH">Scye Depth</option>
+    <option value="SHOULDER_CIRC">Shoulder Circumference</option>
+    <option value="SHOULDER_ELBOW_LNTH">Shoulder-Elbow Length</option>
+    <option value="SHOULDER_LNTH">Shoulder Length</option>
+    <option value="SITTING_HT">Sitting Height</option>
+    <option value="SPINE_TO_ELBOW_LNTH_(SL)">Spine to Elbow Length (SL)</option>
+    <option value="SPINE_TO_SCYE_LNTH_(SL)">Spine to Scye Length (SL)</option>
+    <option value="SPINE_TO_WRIST_LNTH_(SL)">Spine to Wrist Length (SL)</option>
+    <option value="SLEEVE-OUTSEAM_LNTH">Sleeve Outseam Length</option>
+    <option value="SPAN">Span</option>
+    <option value="STATURE">Stature</option>
+    <option value="STRAP_LNTH">Strap Length</option>
+    <option value="SUPRASTERNALE_HT">Suprasternale Height</option>
+    <option value="TENTH_RIB">Tenth Rib Height</option>
+    <option value="THIGH_CIRC-PROXIMAL">Thigh Circumference Proximal</option>
+    <option value="THIGH_CLEARANCE">Thigh Clearance</option>
+    <option value="THUMB_BRTH">Thumb Breadth</option>
+    <option value="THUMB-TIP_REACH">Thumb-Tip Reach</option>
+    <option value="TROCHANTERION_HT">Trochanterion Height</option>
+    <option value="VERTICAL_TRUNK_CIRC">Vertical Trunk Circumference</option>
+    <option value="WAIST_NAT_LNTH">Waist Natural Length</option>
+    <option value="WAIST_OMPH_LNTH">Waist Omphalion Length</option>
+    <option value="WAIST_BRTH_OMPHALION">Waist Breadth Omphalion</option>
+    <option value="WAIST_CIRC_NATURAL">Waist Circumference Natural</option>
+    <option value="WAIST_CIRC-OMPHALION">Waist Circumference Omphalion</option>
+    <option value="WAIST_DEPTH-OMPHALION">Waist Depth Omphalion</option>
+    <option value="WST_NAT_FRONT">Waist Natural Front</option>
+    <option value="WST_OMP_FRONT">Waist Omphalion Front</option>
+    <option value="WAIST_HT_NATURAL">Natural Waist Height</option>
+    <option value="WAIST_HT-OMPHALION">Waist Height Omphalion</option>
+    <option value="WAIST_HT_SIT_NATURAL">Waist Height Sitting Natural</option>
+    <option value="WAIST_HT-UMBILICUS-SITTING">Waist Height Umbilicus Sitting</option>
+    <option value="WAIST_HIP_LNTH">Waist to Hip Length</option>
+    <option value="WRIST_TO_INDEX_FINGER_LNTH">Wrist to Index Finger Length</option>
+    <option value="WRIST_TO_THUMBTIP_LNTH">Wrist to Thumbtip Length</option>
+    <option value="WRST_LNTH_TO_WALL">Wrist Length to Wall</option>
+    <option value="WRST_EXT_TO_WALL">Wrist Extended to Wall</option>
+    <option value="EST_HT_FEET_ANSUR88">Estimated Height Feet</option>
+    <option value="EST_HT_INCH_ANSUR88">Estimated Height Inch</option>
+    <option value="ESTIMATED_WEIGHT,_LBS-ANSUR88">Estimated Weight</option>
+ </select>
 
-    <option value="">Manual</option>
-
-    <option value="SPY" selected>S&P500</option>
-    <option value="QQQ">NASDAQ 100</option>
-    <option value="RUS">Russell 2000</option>
-    <option value="USSCV">US Small Cap Value</option>
-
-    <option value="VT">Total World</option>
-    <option value="VTI">Total US</option>
-    <option value="VXUS">Total Intl' (ex-US)</option>
-    
-    <option value="Gold">Gold</option>
-    <option value="Silver">Silver</option>
-
-    <option value="BTC">Bitcoin</option>
-
-    <option value="CDTY">Commodities</option>
-    <option value="MFUT">Managed Futures</option>
-    <option value="REIT">Real-Estate Investment Trusts</option>
-
-</select>
-
-<lablel for="y-input">Y Input&nbsp;</lablel>
+<label for="y-input">Y Input&nbsp;</label>
 <select id="y-input">
-
+    <option value="AB-EXT-DEPTH-SIT">Abdominal Extension Depth Sitting</option>
+    <option value="ACROMION_HT">Acromion Height</option>
+    <option value="ACR_HT-SIT">Acromion Height Sitting</option>
+    <option value="ACR-RADL_LNTH">Acromion-Radiale Length</option>
+    <option value="ANKLE_CIRC">Ankle Circum</option>
+    <option value="AXILLA_HT">Axilla Height</option>
+    <option value="ARM_CIRC-AXILLARY">Arm Circumference Axillary</option>
+    <option value="FOOT_CIRC">Foot Circumference</option>
+    <option value="INSTEP_LNTH">Instep Length</option>
+    <option value="BIACROMIAL_BRTH">Biacromial Breadth</option>
+    <option value="ARMCIRCBCPS_FLEX">Arm Circumference Flexed</option>
+    <option value="BIDELTOID_BRTH">Bideltoid Breadth</option>
+    <option value="BIMALLEOLAR_BRTH">Bimalleolar Breadth</option>
+    <option value="BISPINOUS_BRTH">Bispinous Breadth</option>
+    <option value="BITR_MENTON_ARC">Bitragion Menton Arc</option>
+    <option value="BITR-CORONAL_ARC">Bitragion Coronal Arc</option>
+    <option value="BITR-CRINION_ARC">Bitragion Crinion Arc</option>
+    <option value="BITR-MINIMUM_FRNTAL_ARC">Bitragion Minimum Frontal Arc</option>
+    <option value="BITR_SUBMANDIBULAR_ARC">Bitragion Submandibular Arc</option>
+    <option value="BITR_SUBNASALE_ARC">Bitragion Subnasale Arc</option>
+    <option value="BIZYGOMATIC_BRTH">Bizygomatic Breadth</option>
+    <option value="BUSTPOINT_TO_BUSTPOINT_BRTH">Bustpoint to Bustpoint Breadth</option>
+    <option value="BUTTOCK_CIRC" selected>Butt Circum</option>
+    <option value="BUTT_DEPTH">Butt Depth</option>
+    <option value="BUTT_HT">Butt Height</option>
+    <option value="BUTT_KNEE_LNTH">Butt to Knee Length</option>
+    <option value="BUTT_POPLITEAL_LNTH">Buttock-Popliteal Length</option>
+    <option value="CALF_CIRC">Calf Circum</option>
+    <option value="CALF_HT">Calf Height</option>
+    <option value="CERVIC_HT">Cervicale Height</option>
+    <option value="CERVIC_HT_SITTING">Cervicale Height Sitting</option>
+    <option value="CHEST_BRTH">Chest Breadth</option>
+    <option value="CHEST_CIRC">Chest Circum</option>
+    <option value="CHEST_CIRC_AT_SCYE">Chest Circumference at Scye</option>
+    <option value="CHEST_CIRC-BELOW_BUST_">Chest Circumference Below Bust</option>
+    <option value="CHEST_DEPTH">Chest Depth</option>
+    <option value="CHEST_HT">Chest Height</option>
+    <option value="CROTCH_HT">Crotch Height</option>
+    <option value="CROTCH_UMBILICUS">Crotch to Umbilicus Length</option>
+    <option value="CROTCH_NAT_WAIST">Crotch to Natural Waist Length</option>
+    <option value="CRTCH_PST_NATURAL">Crotch Post Natural Waist</option>
+    <option value="CRTCH_PST_OMPHALION">Crotch Post Omphalion</option>
+    <option value="EAR_BRTH">Ear Breadth</option>
+    <option value="EAR_LNTH">Ear Length</option>
+    <option value="EAR_LNTH-ABOVE_TRAGION">Ear Length Above Tragion</option>
+    <option value="EAR_PROTRUSION">Ear Protrusion</option>
+    <option value="ELBOW_CIRC-EXTENDED">Elbow Circumference Extended</option>
+    <option value="ELBOW_REST_HT">Elbow Rest Height</option>
+    <option value="EYE_HT-SITTING">Eye Height Sitting</option>
+    <option value="FOOT_BRTH">Foot Breadth</option>
+    <option value="FOOT_LNTH">Foot Length</option>
+    <option value="FOREARM_CIRC-FLEXED">Forearm Circumference Flexed</option>
+    <option value="FOREARM_TO_FOREARM_BRTH">Forearm to Forearm Breadth</option>
+    <option value="FOREARM-HAND_LENTH">Forearm-Hand Length</option>
+    <option value="FUNCTIONAL_LEG_LNTH">Functional Leg Length</option>
+    <option value="GLUTEAL_FURROW_HT">Gluteal Furrow Height</option>
+    <option value="HAND_BRTH_AT_METACARPALE">Hand Breadth at Metacarpale</option>
+    <option value="HAND_CIRC_AT_METACARPALE">Hand Circumference at Metacarpale</option>
+    <option value="HAND_LNTH">Hand Length</option>
+    <option value="HEAD_BRTH">Head Breadth</option>
+    <option value="HEAD_CIRC">Head Circumference</option>
+    <option value="HEAD_LNTH">Head Length</option>
+    <option value="HEEL_ANKLE_CIRC">Heel-Ankle Circumference</option>
+    <option value="HEEL_BRTH">Heel Breadth</option>
+    <option value="HIP_BRTH">Hip Breadth</option>
+    <option value="HIP_BRTH_SITTING">Hip Breadth Sitting</option>
+    <option value="ILIOCRISTALE_HT">Iliocristale Height</option>
+    <option value="INTERPUPILLARY_DIST">Interpupillary Distance</option>
+    <option value="INTRSCY_DIST">Interscye Distance</option>
+    <option value="INTRSCY_MID_DIST">Interscye Mid Distance</option>
+    <option value="KNEE_CIRC">Knee Circumference</option>
+    <option value="PATELLA-MID_HT">Patella Mid Height</option>
+    <option value="KNEE_HT_-_SITTING">Knee Height Sitting</option>
+    <option value="LATERAL_FEMORAL_EPICONDYLE_HT">Lateral Femoral Epicondyle Height</option>
+    <option value="LATERAL-MALLEOUS_HT">Lateral Malleolus Height</option>
+    <option value="THIGH_CIRC-DISTAL">Thigh Circumference Distal</option>
+    <option value="OVRHD_EXT_REACH">Overhead Extended Reach</option>
+    <option value="OVRHD_SIT_REACH">Overhead Sitting Reach</option>
+    <option value="POPLITEAL_HT-SITTING">Popliteal Height Sitting</option>
+    <option value="RADIALE-STYLION_LNTH">Radiale-Stylion Length</option>
+    <option value="SCYE_CIRC_OVER_ACROMION">Scye Circumference Over Acromion</option>
+    <option value="SCYE_DEPTH">Scye Depth</option>
+    <option value="SHOULDER_CIRC">Shoulder Circumference</option>
+    <option value="SHOULDER_ELBOW_LNTH">Shoulder-Elbow Length</option>
+    <option value="SHOULDER_LNTH">Shoulder Length</option>
+    <option value="SITTING_HT">Sitting Height</option>
+    <option value="SPINE_TO_ELBOW_LNTH_(SL)">Spine to Elbow Length (SL)</option>
+    <option value="SPINE_TO_SCYE_LNTH_(SL)">Spine to Scye Length (SL)</option>
+    <option value="SPINE_TO_WRIST_LNTH_(SL)">Spine to Wrist Length (SL)</option>
+    <option value="SLEEVE-OUTSEAM_LNTH">Sleeve Outseam Length</option>
+    <option value="SPAN">Span</option>
+    <option value="STATURE">Stature</option>
+    <option value="STRAP_LNTH">Strap Length</option>
+    <option value="SUPRASTERNALE_HT">Suprasternale Height</option>
+    <option value="TENTH_RIB">Tenth Rib Height</option>
+    <option value="THIGH_CIRC-PROXIMAL">Thigh Circumference Proximal</option>
+    <option value="THIGH_CLEARANCE">Thigh Clearance</option>
+    <option value="THUMB_BRTH">Thumb Breadth</option>
+    <option value="THUMB-TIP_REACH">Thumb-Tip Reach</option>
+    <option value="TROCHANTERION_HT">Trochanterion Height</option>
+    <option value="VERTICAL_TRUNK_CIRC">Vertical Trunk Circumference</option>
+    <option value="WAIST_NAT_LNTH">Waist Natural Length</option>
+    <option value="WAIST_OMPH_LNTH">Waist Omphalion Length</option>
+    <option value="WAIST_BRTH_OMPHALION">Waist Breadth Omphalion</option>
+    <option value="WAIST_CIRC_NATURAL" selected>Waist Circumference Natural</option>
+    <option value="WAIST_CIRC-OMPHALION">Waist Circumference Omphalion</option>
+    <option value="WAIST_DEPTH-OMPHALION">Waist Depth Omphalion</option>
+    <option value="WST_NAT_FRONT">Waist Natural Front</option>
+    <option value="WST_OMP_FRONT">Waist Omphalion Front</option>
+    <option value="WAIST_HT_NATURAL">Natural Waist Height</option>
+    <option value="WAIST_HT-OMPHALION">Waist Height Omphalion</option>
+    <option value="WAIST_HT_SIT_NATURAL">Waist Height Sitting Natural</option>
+    <option value="WAIST_HT-UMBILICUS-SITTING">Waist Height Umbilicus Sitting</option>
+    <option value="WAIST_HIP_LNTH">Waist to Hip Length</option>
+    <option value="WRIST_TO_INDEX_FINGER_LNTH">Wrist to Index Finger Length</option>
+    <option value="WRIST_TO_THUMBTIP_LNTH">Wrist to Thumbtip Length</option>
+    <option value="WRST_LNTH_TO_WALL">Wrist Length to Wall</option>
+    <option value="WRST_EXT_TO_WALL">Wrist Extended to Wall</option>
+    <option value="EST_HT_FEET_ANSUR88">Estimated Height Feet</option>
+    <option value="EST_HT_INCH_ANSUR88">Estimated Height Inch</option>
+    <option value="&quot;ESTIMATED_WEIGHT,_LBS-ANSUR88&quot;">Estimated Weight</option>
 </select>
+
+<br>
+
+<h3>Settings... (Mass in Hectograms and Length in Millimeters ... unless specified)</h3>
+
+<label for="self-x">Your X:&nbsp;</label>
+<input type="input" id="self-x">
+<label for="self-y">Your Y:&nbsp;</label>
+<input type="input" id="self-y">
+
+<hr class="hf-ln">
+
+<div id="chart-container" style="position: relative; width: 66%; aspect-ratio: 5/3; min-height: 0; min-width: 0; margin-left: 0; margin-right: auto;">
+    <canvas id="scatter" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 2px solid #000; background: #ffffff;"></canvas>
+</div>
