@@ -4,6 +4,7 @@ const ANSUR_COLS = 166;
 const WOMEN = 2209, MEN = 1775;
 
 // Hold data when done processing
+let title = [];
 let men_data = [];
 let wom_data = [];
 
@@ -34,6 +35,7 @@ function processANSURTSV(data) {
     const rows = data.trim().split(/\r?\n/);
     const delimiter = rows[0].includes("\t") ? "\t" : ",";
     const headerCols = rows[0].split(delimiter);
+    title = headerCols;
     const colCount = headerCols.length;
 
     console.log("Detected delimiter:", JSON.stringify(delimiter), "| Columns:", colCount, "| Rows:", rows.length);
@@ -67,18 +69,28 @@ async function read(dir) {
 
 const xInputBox = document.getElementById("x-input");
 const yInputBox = document.getElementById("y-input");
-
 xInputBox.addEventListener("change", update);
 yInputBox.addEventListener("change", update);
+const selfX = document.getElementById("self-x");
+const selfY = document.getElementById("self-y");
+selfX.addEventListener("change", update);
+selfY.addEventListener("change", update);
+const menSetting = document.getElementById("men");
+const womSetting = document.getElementById("women");
+menSetting.addEventListener("change", update);
+womSetting.addEventListener("change", update);
 
 function update() {
     if (!men_data.length) return;
 
-    const xInput = measurementIndex[xInputBox.value] - 1;
-    const yInput = measurementIndex[yInputBox.value] - 1;
+    const xInput = measurementIndex[xInputBox.value] ;
+    const yInput = measurementIndex[yInputBox.value] ;
 
-    console.log("X Key: " + xInput);
-    console.log("Y Key: " + yInput);
+    const sy = [parseFloat(selfY.value)];
+    const sx = [parseFloat(selfX.value)];
+
+    console.log("X Key: " + xInput + " Label: " + title[xInput]);
+    console.log("Y Key: " + yInput + " Label: " + title[yInput]);
 
     const xm = men_data[xInput];
     const ym = men_data[yInput];
@@ -88,19 +100,24 @@ function update() {
     const yw = wom_data[yInput];
     const cw = "rgba(200, 100, 100, 0.334)";
 
-    const cn = "rgba(200, 200, 050, 0.334)";
+    const cn = "rgba(200, 200, 50, 0.334)";
 
     let combine = [];
 
-    const men = document.getElementById("men").checked;
-    const wom = document.getElementById("women").checked;
+    const men = menSetting.checked;
+    const wom = womSetting.checked;
 
-    const menD = [xm, ym, cm], womD = [xw, yw, cw]
+    const menD = [xm, ym, cm, 2], womD = [xw, yw, cw, 2]
 
     if (men && wom)   combine = [menD, womD];
-    else if (men)       combine = [menD];
+    else if (men)     combine = [menD];
     else if (wom)     combine = [womD];
-    else                combine = [[xm, ym, cn], [xw, yw, cn]];
+    else              combine = [[xm, ym, cn], [xw, yw, cn]];
+
+    if (sx && sy) {
+        combine.push([sx, sy, "rgba(255, 000, 255, 1.0)", 4]);
+        console.log("Self Plot Pushed ...");
+    }
 
     scatterChart(combine);
 }
@@ -241,15 +258,16 @@ function scatterChart(data, options = {}) {
         ctx.restore();
     }
 
-    for (const [sx, sy, sColor] of data) {
+    for (const [sx, sy, sColor, sSize] of data) {
         ctx.fillStyle = sColor;
+        const size = sSize
         const len = Math.min(sx.length, sy.length);
         for (let i = 0; i < len; i++) {
             if (!Number.isFinite(sx[i]) || !Number.isFinite(sy[i])) continue;
             const cx = cX(sx[i]);
             const cy = cY(sy[i]);
             ctx.beginPath();
-            ctx.arc(cx, cy, 2, 0, Math.PI * 2);
+            ctx.arc(cx, cy, size, 0, Math.PI * 2);
             ctx.fill();
         }
     }
@@ -338,52 +356,51 @@ const measurementIndex = {
   "LATERAL_FEMORAL_EPICONDYLE_HT": 74,
   "LATERAL-MALLEOUS_HT": 75,
   "THIGH_CIRC-DISTAL": 76,
-  "OVRHD_EXT_REACH": 77,
-  "OVRHD_SIT_REACH": 78,
-  "POPLITEAL_HT-SITTING": 79,
-  "RADIALE-STYLION_LNTH": 80,
-  "SCYE_CIRC_OVER_ACROMION": 81,
-  "SCYE_DEPTH": 82,
-  "SHOULDER_CIRC": 83,
-  "SHOULDER_ELBOW_LNTH": 84,
-  "SHOULDER_LNTH": 85,
-  "SITTING_HT": 86,
-  "SPINE_TO_ELBOW_LNTH_(SL)": 87,
-  "SPINE_TO_SCYE_LNTH_(SL)": 88,
-  "SPINE_TO_WRIST_LNTH_(SL)": 89,
-  "SLEEVE-OUTSEAM_LNTH": 90,
-  "SPAN": 91,
-  "STATURE": 92,
-  "STRAP_LNTH": 93,
-  "SUPRASTERNALE_HT": 94,
-  "TENTH_RIB": 95,
-  "THIGH_CIRC-PROXIMAL": 96,
-  "THIGH_CLEARANCE": 97,
-  "THUMB_BRTH": 98,
-  "THUMB-TIP_REACH": 99,
-  "TROCHANTERION_HT": 100,
-  "VERTICAL_TRUNK_CIRC": 101,
-  "WAIST_NAT_LNTH": 102,
-  "WAIST_OMPH_LNTH": 103,
-  "WAIST_BRTH_OMPHALION": 104,
-  "WAIST_CIRC_NATURAL": 105,
-  "WAIST_CIRC-OMPHALION": 106,
-  "WAIST_DEPTH-OMPHALION": 107,
-  "WST_NAT_FRONT": 108,
-  "WST_OMP_FRONT": 109,
-  "WAIST_HT_NATURAL": 110,
-  "WAIST_HT-OMPHALION": 111,
-  "WAIST_HT_SIT_NATURAL": 112,
-  "WAIST_HT-UMBILICUS-SITTING": 113,
-  "WAIST_HIP_LNTH": 114,
-  "WRIST_TO_INDEX_FINGER_LNTH": 115,
-  "WRIST_TO_THUMBTIP_LNTH": 116,
-  "WRST_LNTH_TO_WALL": 117,
-  "WRST_EXT_TO_WALL": 118,
-  "EST_HT_FEET_ANSUR88": 119,
-  "EST_HT_INCH_ANSUR88": 120,
-  "ESTIMATED_WEIGHT,_LBS-ANSUR88": 121
-
+  "OVRHD_EXT_REACH": 84,
+  "OVRHD_SIT_REACH": 85,
+  "POPLITEAL_HT-SITTING": 86,
+  "RADIALE-STYLION_LNTH": 87,
+  "SCYE_CIRC_OVER_ACROMION": 88,
+  "SCYE_DEPTH": 89,
+  "SHOULDER_CIRC": 90,
+  "SHOULDER_ELBOW_LNTH": 91,
+  "SHOULDER_LNTH": 92,
+  "SITTING_HT": 93,
+  "SPINE_TO_ELBOW_LNTH_(SL)": 94,
+  "SPINE_TO_SCYE_LNTH_(SL)": 95,
+  "SPINE_TO_WRIST_LNTH_(SL)": 96,
+  "SLEEVE-OUTSEAM_LNTH": 97,
+  "SPAN": 98,
+  "STATURE": 99,
+  "STRAP_LNTH": 100,
+  "SUPRASTERNALE_HT": 101,
+  "TENTH_RIB": 102,
+  "THIGH_CIRC-PROXIMAL": 103,
+  "THIGH_CLEARANCE": 104,
+  "THUMB_BRTH": 105,
+  "THUMB-TIP_REACH": 106,
+  "TROCHANTERION_HT": 107,
+  "VERTICAL_TRUNK_CIRC": 108,
+  "WAIST_NAT_LNTH": 109,
+  "WAIST_OMPH_LNTH": 110,
+  "WAIST_BRTH_OMPHALION": 111,
+  "WAIST_CIRC_NATURAL": 112,
+  "WAIST_CIRC-OMPHALION": 113,
+  "WAIST_DEPTH-OMPHALION": 114,
+  "WST_NAT_FRONT": 115,
+  "WST_OMP_FRONT": 116,
+  "WAIST_HT_NATURAL": 117,
+  "WAIST_HT-OMPHALION": 118,
+  "WAIST_HT_SIT_NATURAL": 119,
+  "WAIST_HT-UMBILICUS-SITTING": 120,
+  "WAIST_HIP_LNTH": 121,
+  "WRIST_TO_INDEX_FINGER_LNTH": 128,
+  "WRIST_TO_THUMBTIP_LNTH": 129,
+  "WRST_LNTH_TO_WALL": 130,
+  "WRST_EXT_TO_WALL": 131,
+  "EST_HT_FEET_ANSUR88": 152,
+  "EST_HT_INCH_ANSUR88": 153,
+  "ESTIMATED_WEIGHT,_LBS-ANSUR88": 154
 };
 
 processAllData();
