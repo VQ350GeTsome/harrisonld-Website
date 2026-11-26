@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dollars to Days</title>
+    
+    <link rel="stylesheet" href="DollarsToDaysStyle.css">
+    <script src="DollarsToDays.js" defer></script>
+</head>
+
+<h1>Converting Dollars to Days ...</h1>
+
+<hr class="hf-ln">    
+
+<label for="CAGR">Average Annual Growth Rate %:&nbsp;</label>
+<input type="number" id="CAGR" step="0.25" min="0" value="6" max="100">
+
+<br><br>
+
+<label for="contri">Dollars to Convert $:&nbsp;</label>
+<input type="number" id="contri" step="any" min="0" value="250">
+
+<br><br>
+
+<label for="value">Current Portfolio Value $:&nbsp;</label>
+<input type="number" id="value" step="any" min="0" value="50000">
+
+<br><br>
+
+<label for="target">Retirement Target $:&nbsp;</label>
+<input type="number" id="target" step="any" min="0" value="1500000">
+
+<br><br>
+
+<button id="run-button" class="wide-button"> Go! </button>
+
+<hr class="hf-ln">    
+
+<h3>Values ...</h3>
+
+<table id="table" class="table">
+  <thead>
+    <tr>
+      <th></th>
+      <th>No Added Dollars</th>
+      <th>With Added Dollars</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Years to Retirement</th>
+      <td id="years-no">-</td>
+      <td id="years-yes">-</td>
+    </tr>
+    <tr>
+      <th>Days to Retirement</th>
+      <td id="days-no">-</td>
+      <td id="days-yes">-</td>
+    </tr>
+    <tr>
+      <th>Difference In Years</th>
+      <td id="years-diff">-</td>
+      <td id="a"></td>
+    </tr>
+    <tr>
+      <th>Difference In Days</th>
+      <td id="days-diff">-</td>
+      <td id="b"></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>Note that the Difference does not change with a change in the Retirement Target.<br>
+This is due to the two ultimately canceling out.</h4>
