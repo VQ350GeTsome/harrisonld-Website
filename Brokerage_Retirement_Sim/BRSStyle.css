@@ -1,4 +1,10 @@
 html {
-  margin : 1;
-  padding : 1;
+  padding : 1%;
+}
+
+.hf-ln {
+    margin-left : 0;
+    margin-right : auto;
+    width : 65%;
+    min-width: 375px;
 }

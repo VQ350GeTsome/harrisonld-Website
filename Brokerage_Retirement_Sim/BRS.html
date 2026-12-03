@@ -2,23 +2,136 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Landing Page</title>
+    <title>Brokerage & Retirment Sim.</title>
     
     <link rel="stylesheet" href="BRSStyle.css">
-    <script src="BRS.js" defrer></script>
+    <script src="BRS.js" defer></script>
 </head>
+<body>
 
-<!--
-    Lump Sum $ B / Current Value
-    Lump Sum $ R / Current Value
+<h1>Brokerage & Retirement Accounts Simulator ...</h1>
 
-    Contribution Freq
+<hr class="hf-ln">  
+<h3>Contribution Setting...</h3>
 
-    Contribution $ B
-    Contribution $ R
+    <label for="contri-freq">Contribution Frequency:&nbsp;</label>
+    <select id="contri-freq">  
+        <option value="252">Daily</option>
+        <option value="52" selected>Weekly</option>
+        <option value="26">Biweekly</option>
+        <option value="12">Monthly</option>
+        <option value="6">Bimonthly</option>
+        <option value="4">Quarterly</option>
+        <option value="2">Biquarterly</option>
+        <option value="1">Yearly</option>
+    </select>
 
-    Average CAGR % B
-    Average CAGR % R
+    <br><br>
 
-    Time to Retirement (Years)
--->
+<hr class="hf-ln"> 
+<h3>Brokerage Account Settings ...</h3> 
+
+    <label for="b-lump">Brokerage Acc. Lump Sum: $&nbsp;</label>
+    <input type="number" id="b-lump" step="any" min="0" value="25000">
+
+    <br><br>
+
+    <label for="b-cont">Brokerage Acc. Contribution: $&nbsp;</label>
+    <input type="number" id="b-cont" step="any" min="0" value="275">
+
+    <br><br>
+
+    <label for="b-cagr">Brokerage Acc. CAGR: %&nbsp;</label>
+    <input type="number" id="b-cagr" step="0.1" min="0" value="8.0">
+
+    <br><br>
+
+    <label for="b-voli">Brokerage Acc. Volatility: %&nbsp;</label>
+    <input type="number" id="b-voli" step="0.1" min="0" value="17.0">
+
+    <br><br>
+
+<hr class="hf-ln"> 
+<h3>Retirement Account(s) Settings ...</h3> 
+
+    <label for="r-lump">Retirement Acc. Lump Sum: $&nbsp;</label>
+    <input type="number" id="r-lump" step="any" min="0" value="15000">
+
+    <br><br>
+
+    <label for="r-cont">Retirement Acc. Contribution: $&nbsp;</label>
+    <input type="number" id="r-cont" step="any" min="0" value="175">
+
+    <br><br>
+
+    <label for="r-cagr">Retirement Acc. CAGR: %&nbsp;</label>
+    <input type="number" id="r-cagr" step="0.1" min="0" value="8.0">
+
+    <br><br>
+
+    <label for="r-voli">Retirement Acc. Volatility: %&nbsp;</label>
+    <input type="number" id="r-voli" step="0.1" min="0" value="17.0">
+    
+    <br><br>
+
+<hr class="hf-ln"> 
+<h3>Retirement Settings ...</h3> 
+
+    <label for="r-time">Time to Unlock Retirment Accounts in Years (Usually 59 & 1/2 Years Old):&nbsp;</label>
+    <input type="number" id="r-time" step="any" min="0" value="29.5">
+
+    <br><br>
+
+    <label for="f-target">Target to FIRE: $&nbsp;</label>
+    <input type="number" id="f-target" step="any" min="0" value="2000000">
+
+    <br><br>
+    
+    <label for="f-wr">Yearly Cost of Living: $&nbsp;</label>
+    <input type="number" id="f-wr" step="any" min="0" value="50000">
+
+    <br><br>
+
+    <label for="inflation">Yearly Inflation: %&nbsp;</label>
+    <input type="number" id="inflation" step="any" min="0" value="8">
+
+    <br><br>
+
+    <label for="r-wait">FIRE Delay in Months: &nbsp;</label>
+    <input type="number" id="r-wait" step="any" min="0" value="6">
+
+    <br><br>
+
+<hr class="hf-ln"> 
+<h3>Simulation Settings ...</h3> 
+
+    <label for="s-iter">Simulations to Run:&nbsp;</label>
+    <input type="number" id="s-iter" step="any" min="0" value="1000">
+
+    <br><br>
+
+    <label for="s-step">Step Frequency:&nbsp;</label>
+    <select id="s-step">  
+        <option value="252">Daily</option>
+        <option value="52" selected>Weekly</option>
+        <option value="26">Biweekly</option>
+        <option value="12">Monthly</option>
+        <option value="6">Bimonthly</option>
+        <option value="4">Quarterly</option>
+        <option value="2">Biquarterly</option>
+        <option value="1">Yearly</option>
+    </select>
+
+    <br><br>
+
+    <label for="s-maxi">Maximum Years After Retirement to Simulate:&nbsp;</label>
+    <input type="number" id="s-maxi" step="any" min="0" value="100">
+
+    <br><br>
+
+<hr class="hf-ln"> 
+<h3>Simulation ...</h3> 
+
+    <div id="chart-container" style="position: relative; width: 50%; aspect-ratio: 5/3; min-height: 0; min-width: 0; margin-left: 0; margin-right: auto;">
+        <canvas id="simChart" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 2px solid #000; background: #ffffff;"></canvas>
+    </div>
