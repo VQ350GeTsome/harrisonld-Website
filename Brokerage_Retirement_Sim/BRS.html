@@ -93,7 +93,7 @@
     <br><br>
 
     <label for="inflation">Yearly Inflation: %&nbsp;</label>
-    <input type="number" id="inflation" step="any" min="0" value="8">
+    <input type="number" id="inflation" step="any" min="0" value="3">
 
     <br><br>
 
@@ -129,9 +129,52 @@
 
     <br><br>
 
+    <label for="logspace">Transform to Logspace?&nbsp;</label>
+    <input type="checkbox" id="logspace">
+
+    <br><br>
+
+    <label>Run Monte Carlo:&nbsp;</label>
+    <button id="run-button" class="wide-button"> Start! </button>
+
+    <br><br>
+
 <hr class="hf-ln"> 
 <h3>Simulation ...</h3> 
 
     <div id="chart-container" style="position: relative; width: 50%; aspect-ratio: 5/3; min-height: 0; min-width: 0; margin-left: 0; margin-right: auto;">
         <canvas id="simChart" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 2px solid #000; background: #ffffff;"></canvas>
     </div>
+
+    <h3>End of Simulation Values...</h3>
+
+  <table id="EoSTable" class="table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Retirement Year</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>P90</th>
+        <td id="p90yr">-</td>
+      </tr>
+      <tr>
+        <th>P70</th>
+        <td id="p70yr">-</td>
+      </tr>
+      <tr>
+        <th>P50</th>
+        <td id="p50yr">-</td>
+      </tr>
+      <tr>
+        <th>P30</th>
+        <td id="p30yr">-</td>
+      </tr>
+      <tr>
+        <th>P10</th>
+        <td id="p10yr">-</td>
+      </tr>
+    </tbody>
+  </table>
