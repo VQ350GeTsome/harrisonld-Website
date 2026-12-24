@@ -6,16 +6,19 @@ html {
     margin-left : 0;
     margin-right : auto;
     width : 65%;
-    min-width: 375px;
+    min-width : 375px;
+    max-width : 1000px;
 }
 
 p {
     font-size : 1.1rem;
     text-indent : 2em;
+    max-width : 1000px;
 }
 
 img {
     width : 65vw;
+    max-width : 1000px;
     height : auto;
     border: 3px solid #000;
 }
