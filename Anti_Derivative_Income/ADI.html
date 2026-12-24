@@ -11,10 +11,55 @@
 <h1>Why Derivative Income Sucks ...</h1>
 <hr class="hf-ln"> 
 
-<h3 id="Clipped-Right-Tail">The Clipping of The Right Tail</h3>
-<h3 id="Fake-Low-Beta">Fake Low Beta</h3>
+<h2 id="Clipped-Right-Tail">The Clipping of The Right Tail</h2>
+<p>
+    You may think that if you take all the changes in the stock market, place them into a histogram, they'd create a guassian distribution.
+    You would be close yet still wrong though. The distribution of changes in the market are actually negatively skewed with fat tails (leptokurtosis). 
+    Take a look at the figure below:
+</p>
+<img src="SP500TRHist1Yr.png">
+<p>
+    As you can see very negatively skewed and very leptokurtic. Seeing this, you may think that you should hedge against those huge negative returns.
+    There are many ways to do so, the two main ways are: Options Strategies & Real Diversification (more on this later). The reason you may be reading
+    this is because you use an Options Strategy to hedge against these downturns, and that Strategy specifically being Covered Calls. Most Covered Call
+    funds sell CCs out to about One Month. For example, the Cboe S&P500 2% OTM BuyWrite Index, or BXY, sells monthly calls at +2% of the spot price. 
+    Look at the figure below, where I drew a line at 2%. Everything past that you're clipping off of your potential returns for an upfront premium.
+</p>
+<img src="SP500TRHist1Mo.png">
+<p>
+    That upfront premium, overtime, will never make up for the lost returns you will slowly accure while you hold the fund. Sure, you get to keep the premium
+    if the market is down / flat but that premium is too small to be a true hedge. If you don't believe it backtest any CCF with its underlying and see for yourself.
+    Hint: (QQQX vs QQQ), (PBP vs SPY). 
+</p>
+<p>
+    <b>All in all, the clipping of the Right Tail for some pathetic premium is a retarded strategy.</b> There is like 1,000 different other ways to de-risk your
+    portfolio without destroying your Right Tail, which I will get to later.
+</p>
 
-<h3 id="Drags">Tax & Expense Ratio Drag</h3>
+<hr class="hf-ln"> 
+<h2 id="Fake-Low-Beta">Fake Low Beta</h2>
+<p>
+    Some people tout the "Low Beta" of CCFs for Retirees. It is obvious that Retirees with less invested don't want to take on too much market risk. So the natural
+    course of action is to de-risk / reduce Market Beta. What's the worst strategy to employ for that? Covered Call Funds of course! CCFs don't have true "Low Beta".
+    From it's inception to today (Dec 23rd 2026), PBP has a Beta of 0.60. You'd be a fool to take that at face value though. The true Beta of a CCF depends on its 
+    Moneyness. So, if ITM the Beta is ~ 0.00, if OTM the Beta is ~ 1.00. In other words, the higher the S&P500 goes, the closer PBP's Beta will get to 0.00, 
+    the lower the S&P500 goes, the closer PBP's Beta gets to 1.00. Sounds retarded doesn't it? Take on more risk when the market is headed down, take on less risk when
+    its headed up! <b>Brilliant!</b> In reality that's the exact opposite of what you want. I don't know how you would still want to put money into these tumors after
+    reading that, but if you do there are still many more reasons to sell out of such tumors.
+</p>
+<p>
+    I'm sure you're thinking that, "oh b- but, the Beta isn't 1.00 when the market falls it's more like 0.70! If you sell a 0.30 Delta Call Option, (1.00 - 0.30) = 0.70!" 
+    I will concede that you're right on that. Still doesn't make it any less retarded. Especially because Gamma exists. If you don't know what Gamma is, I'm not going
+    to explain it. You're a retard for investing in securities dealing with Derivatives without knowing what Gamma is. 
+</p>
 
-<h3 id="Future-Returns">It Harms Exepected Future Returns</h3>
-<h3 id="Crisis-Alpha">It's No Source of Crisis Alpha</h3>
+<hr class="hf-ln"> 
+<h2 id="Drags">Tax & Expense Ratio Drag</h2>
+
+<hr class="hf-ln"> 
+<h2 id="Future-Returns">It Harms Exepected Future Returns</h2>
+
+<hr class="hf-ln"> 
+<h2 id="Crisis-Alpha">It's No Source of Crisis Alpha</h2>
+
+</body>

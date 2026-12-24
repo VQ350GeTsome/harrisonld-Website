@@ -8,3 +8,14 @@ html {
     width : 65%;
     min-width: 375px;
 }
+
+p {
+    font-size : 1.1rem;
+    text-indent : 2em;
+}
+
+img {
+    width : 65vw;
+    height : auto;
+    border: 3px solid #000;
+}
