@@ -76,11 +76,11 @@ function run() {
     };
 
     const yearsFIRE = { 
-        p10: formatFireYear(0.1), 
-        p30: formatFireYear(0.3), 
+        p10: formatFireYear(0.9), 
+        p30: formatFireYear(0.7), 
         p50: formatFireYear(0.5),
-        p70: formatFireYear(0.70), 
-        p90: formatFireYear(0.90)
+        p70: formatFireYear(0.3), 
+        p90: formatFireYear(0.1)
     };
 
     let rows = ["p90", "p70", "p50", "p30", "p10"];
