@@ -23,16 +23,16 @@
     There are many ways to do so, the two main ways are: Options Strategies & Real Diversification (more on this later). The reason you may be reading
     this is because you use an Options Strategy to hedge against these downturns, and that Strategy specifically being Covered Calls. Most Covered Call
     funds sell CCs out to about One Month. For example, the Cboe S&P500 2% OTM BuyWrite Index, or BXY, sells monthly calls at +2% of the spot price. 
-    Look at the figure below, where I drew a line at 2%. Everything past that you're clipping off of your potential returns for an upfront premium.
+    Look at the figure below, where I drew a line at 2%. Everything to the right of that is what you're clipping off of your potential returns for an upfront premium.
 </p>
 <img src="SP500TRHist1Mo.png">
 <p>
     That upfront premium, overtime, will never make up for the lost returns you will slowly accure while you hold the fund. Sure, you get to keep the premium
     if the market is down / flat but that premium is too small to be a true hedge. If you don't believe it backtest any CCF with its underlying and see for yourself.
-    Hint: (QQQX vs QQQ), (PBP vs SPY). 
+    <b>Hint: (QQQX vs QQQ), (PBP vs SPY).</b> 
 </p>
 <p>
-    <b>All in all, the clipping of the Right Tail for some pathetic premium is a retarded strategy.</b> There is like 1,000 different other ways to de-risk your
+    <i>All in all, the clipping of the Right Tail for some pathetic premium is a retarded strategy.</i> There is like 1,000 different other ways to de-risk your
     portfolio without destroying your Right Tail, which I will get to later.
 </p>
 
@@ -45,8 +45,10 @@
     Moneyness. So, if ITM the Beta is ~ 0.00, if OTM the Beta is ~ 1.00. In other words, the higher the S&P500 goes, the closer PBP's Beta will get to 0.00, 
     the lower the S&P500 goes, the closer PBP's Beta gets to 1.00. Sounds retarded doesn't it? Take on more risk when the market is headed down, take on less risk when
     its headed up! <b>Brilliant!</b> In reality that's the exact opposite of what you want. I don't know how you would still want to put money into these tumors after
-    reading that, but if you do there are still many more reasons to sell out of such tumors.
+    reading that, but if you do there are still many more reasons to sell out of such tumors. Take a look at the figure below. You can literally see how Beta goes to 
+    0.00 when the stock rises enough. All for that small premium that is the difference between the Stock's payoff and the Covered Call's payoff when S < K.
 </p>
+<img src="Covered_Call_Payoff.jpg">
 <p>
     I'm sure you're thinking that, "oh b- b- b- but, the Beta isn't 1.00 when the market falls it's more like 0.70! If you sell a 0.30 Delta Call Option, (1.00 - 0.30) = 0.70!" 
     I will concede that you're right on that. Still doesn't make it any less retarded. Especially because Gamma exists. If you don't know what Gamma is, I'm not going
@@ -89,13 +91,73 @@
 <h2 id="Crisis-Alpha">It's No Source of Crisis Alpha</h2>
 <p>
     Crisis Alpha is basically the left side of Convexity. I know you probably don't know what Convexity in a portfolio is, seeing that if you're reading this you're 
-    probably holding CCFs. CCFs <a href="#Clipped-Right-Tail">clip the Right Tail</a> and in doing so, destory any Right Side Convexity you may have had. 
+    probably holding CCFs. CCFs <a href="#Clipped-Right-Tail">clip the Right Tail</a> and in doing so, destory any Right Side Convexity you may have had. CCFs add Concavity
+    to your portfolio. The figure below shows what a Convex Portfolio's returns would be on average.
 </p>
+<img src="Convexity.jpg">
+<p>
+    Most investors that aren't just trying to get market returns look for Convexity. Rarely does anyone look for Concavity. You would only want Concavity if you have
+    some reason to believe that the Market Risk Premium (MRP) is going to be flat for the next however many years. To simplifiy Convex versus Concave: Convex pays the Cost of Carry 
+    to lose less when markets are down and to earn more when markets are up, this means there is a drain (Theta Decay or equivalant) when markets are flat. For a Concave portfolio it's 
+    the opposite, a Convex portfolio will earn the Carry Yield when markets are flat to then not earn as much when markets are up and to potentially amplify losses when markets are down.
+</p>
+<p>
+    Credit where credit is due, CCFs don't experience the extra downside a Concave strategy generally would, they only experience the capped upside. Something like OVL would though. 
+    OVL is special since it sells Puts, so it doesn't clip the Right Side of The Tail, instead it amplifies losses. Anyways, enough speak of OVL. Below is a figure similar to the one
+    above, yet it's real world & simulated observations. On the left is a Factor Portfolio that generates Alpha & Convexity, the right is PBP with some extra simulated data as the index 
+    had existed before the ETF. I also drew onto the chart. I drew Horizons for both, which isn't very accruate but whatever.
+</p>
+<p>
+    You can see the Factor portfolio outperforms all the time save for when the market is just about flat, that is the Cost of Carry. If you're curious the Factor
+    portfolio is 30% LCV, 30% SCV, 30% Momentum, & 10% 3xQQQ, it's what I use as a Core, nominally it's equal weight SCV, LCV, Momentum, and Growth (Growth isn't really a Factor, but...).
+    On the Right is the CCF. You can see when the market is flat it outperforms! Yet, when it's up it vastly outperforms. Empirically, we observe that PBP never outperformed the market
+    when it has earned a 10% CAGR for the last 10 years, so we can say that is its "Crossover". Yet, empirically we observe that PBP has underperformed when the was up 1% so it's not a 
+    rigid Crossover. We even see a huge cluster of underperformance, ouch.
+</p>
+<p>
+    The backtest for these charts was performed from (June 1st 1988) to (December 23rd 2026). If you had invested $10,000 into PBP you would've ended up with $200,556. In SPY, $603,146.
+    In my Factor Portfolio, $1,951,094. Each had a (CAGR | Sharpe) of (8.09% | 0.44), (11.22% | 0.52), (14.65% | 0.58) respectively. The CCF had the <b>worst</b> Sharpe too!
+</p>
+<img src="Convexity vs Concavity.jpg">
 
 <hr class="hf-ln"> 
 <h2 id="Future-Returns">It Harms Exepected Future Returns</h2>
 <p>
-    All of this is to really say, it harms your future expected returns. By harms, I mean decimates.
+    All of this is to really say, it harms your future expected returns. By harms, I mean decimates. The only way for a CCF fund to outperform is a flat market over Decades. Do you have any
+    reason to believe that the MRP would be 0% or about for the next few decades? No, you probably don't. Even if MRP is 0% for the next two decades that doesn't mean volatility stops existing too.
+    You will still sell calls on dips and have lesser recoveries, slowly eroding the underlying shares. But, even if a miracle happens, MRP is 0% for the next few decades, volatility drops, will you
+    outperform? Probably not since the premium collected on selling calls is positively correlated with volatility, the more volatility the more premium you get, but the more chances to miss out on gains
+    there are, volatility isn't just downside, it's also upside. Take a look at the figure below, it's the % of Time that the S&P500TR has spent since Jan 4th 1995 within 1% of the 1 Year SMA. It seems
+    that if you projected this out another few decades it would be about 4 - 5%. You WILL lose money compared to the underlying in a CCF. You WILL lose on upside. Sure the little downisde protection
+    you get is nice, but it'll be eroded away on the ride back up as more of your shares get called away and the fund buys back in at a more expensive price.
 </p>
+<img src="MarketTrendiness.png">
+
+<hr class="hf-ln"> 
+<h2 id="Market-Time"><q>I Don't Want to Time the Market!</q> / <q>I Don't Want to Have to Sell My Shares!</q></h2>
+<p>
+    This is a common response I see from those supporting CCFs. If you believe this, you must believe that the CCF doesn't sell shares, right? If so, you'd be wrong.
+    For example, say SPYI was instantiated such that one share was equal to 1/10 of a share of SPY. Assume SPY is $700.00. SPYI would begin at $70.00. Lets imagine they sell
+    a call at $720.00 expiring in a month, they get $10.00 in premium. A month pasts, and SPY ends the month at $740. SPYI would be worth about $73.00, thats the +$2.00 in gains,
+    plus the undistributed $1.00 in options premium. What you don't see is the fact that the managers had to sell SPY shares (or equivalent, ie, synthetic shares, flex options, futures
+    SPYI actually holds the S&P500 themselves while writing SPX options, this example is just simplified). Anyways, the managers sell their SPY shares to give to the Call buyer(s). Then,
+    they purchase the SPY shares back at a higher price, remember, it's now $740.00. So once SPYI distributes their $1.00, each share is now worth $72.00. You can do some simple math
+    to find out how many shares were lost in this trade. Again, remember that when SPYI was instantiated, it held a 1/10 of a SPY share, doing the math ( ($720.00/$740.00) / 10.0) = 
+    (0.097297). So, you essentially sold about (0.002703) of SPY. The share count is ratcheting. Even if the fund writes a Call that expires OTM, that money is distributed. I will concede
+    that <i>some</i> funds actually retain some premium to put back into their underlying shares though, this is a more sustainable strategy, but Investors love the % yield, which retaining some 
+    premium lowers that % yield. <i>Some</i> CCFs also use some of the premium to purchase further OTM Calls so that extreme melt ups won't destroy the Capital Base as much, this is what SPYI
+    does in reality, my example is just an example.
+</p>
+<p>
+    So, in reality you're still selling shares. Don't forget that as the Capital Base per share shrinks, you will get less in dividends, or the dividends will remain flat if the underlying 
+    rises enough to compensate for the erosion. Some people think NAV Erosion is the only type of erosion, when in reality, the underlying assets can erode even if NAV is rising or staying flat.
+    For example, QQQ is currently hovering around $50.00 (Dec 23rd 2026), right where it was instantiated at. QQQI was instantiated, Jan 29th, 2024 QQQ closed at $421.30, dividing $50.00 by $421.30
+    gives you, about (0.11868) shares of QQQ per QQQI. QQQI closed at $50.27 today, Dec 23rd 2026, while QQQ closed at $677.26. Doing the math that represents (0.07423) shares of QQQ per QQQI.
+    "I don't wanna time the market!" They say despite systematically selling shares. Yeah sure there is no NAV Erosion, yet the Capital Base is still shrinking. That's a 37.46% erosion. Not even to
+    mention the fact a Covered Call is similar to a Limit Sell order. You are actually timing the market more than just selling every week, month, quarter, year, or hell, even better just selling as 
+    you need money! Take a look at the figure below, it's the ratio of QQQI to QQQM over time, since QQQI's inception date. It's on a very steady decline. But sureeee, you get cash every month man,
+    it's like free money or something dood, forget the added tax drag and added expense ratio drag, man! Passive Income dooood!!!
+</p>
+<img src="Erosion.png">
 
 </body>
