@@ -22,3 +22,8 @@ img {
     height : auto;
     border: 3px solid #000;
 }
+
+ul {
+    font-family: monospace; 
+    font-size:1rem;
+}
