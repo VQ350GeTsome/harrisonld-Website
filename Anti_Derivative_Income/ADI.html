@@ -11,6 +11,13 @@
 <h1>Why Derivative Income Sucks ...</h1>
 <hr> 
 
+<h2 id="Info">Info</h2>
+<p> 
+    Most backtests are done in <a href="https://Testfol.io">Testfol.io</a>
+    Some figures are also from <a href="https://StockAnalysis.com">StockAnalysis</a>. 
+    The others are ones I made, otherwise they're just images from the net, like the CC payoff chart and the Convexity chart are just images I found.
+</p>
+
 <h2 id="Clipped-Right-Tail">The Clipping of The Right Tail</h2>
 <p>
     You may think that if you take all the changes in the stock market, place them into a histogram, they'd create a guassian distribution.
@@ -296,7 +303,27 @@
     the allocation and at some point remove it totally. I got this idea from Life Cycle Investing, and Factor Investing. I just call it Lifecycle Factor Investing. If you look a the allocations
     in nominal dollars you'd find that you allocate the same amount of money to each fund. If you invested $100 into this portfolio you would recieve $30 in SCV, $30 in LCV, $30 in Momentum and 
     a <i>nominal</i> $30 in QQQ or SPY. This is assuming you don't mess with the % to the leveraged fund, which it's totally fair if you do. In the same time period just the 3 Fund Factor 
-    Portfolio without the levered fund returned a 12.62% CAGR with a Volatility of 18.13% which was lower than SPY's Volatility in that time period.
+    Portfolio without the levered fund returned a 12.62% CAGR with a Volatility of 18.13% which was lower than SPY's Volatility in that time period. I just like the leverage to get access
+    to more exposure and due to Shannon's Demon.
+</p>
+<p>
+    The next portfolio may be scarier to some. It's my favorite though. It is a portfolio designed to reap Shannon's Demon, if you don't know what that is look it up. The portfolio is just 
+    50% 3x Growth and the rest is uncorrelated assets. I will now backtest the portfolio using Managed Futures Indcies and both Simulated TQQQ & UPRO. Same as last time, it's as if you 
+    invested $10,000 and rebalance once per year and at the start you choose a random day to do that.
+</p>
+<img src="ShannonBT.JPG">
+<p>
+    In this time frame, Jan 1st 2000 to Dec 23rd 2026 SPY returns 8.17% CAGR and a Volatility of 19.28%, QQQ, 8.11% and 26.79%. Now the two Shannon using SPY returned 9.99% with a volatility
+    of 18.17%. Shannon with QQQ returned 13.26% with 24.61% Volatility. Do you see the benefit of leverage? The Shannon version of each portfolio returned more with less leverage. This is of 
+    course due to Shannon's Demon. It's just math, yet leverage has become Demonized, no pun intented. I can backtest the strategy further using more data but that could cause hindsight bias.
+    I'm going to do it anyways just for demonstration.
+</p>
+<img src="ShannonBTX.JPG">
+<p>
+    Let me preface this with: This probably has a ton of hindsight bias and whatnot, so don't make an investment decision based off of this. Don't even make an investment decisions based on
+    this article or whatever you wanna call it. That would be retarded. Instead take what I say with a grain of salt and learn more for yourself. Learn what Shannon's Demon is, learn what 
+    Life Cycle Investing is, learn more about what CCFs are ass, learn what Crisis Alpha is. Anywho, this backtest replaces Managed Futures with Commodities before 2000. Just take the backtest with a small small little
+    grain of salt.
 </p>
 
 <hr>
